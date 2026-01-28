@@ -6,7 +6,7 @@ A secure, ephemeral pastebin application built for sharing code snippets with ex
 
 This project is a modern implementation of a text sharing service. It focuses on privacy and ephemeral data, allowing users to share content that automatically destroys itself after a set time or number of views.
 
-**Live Demo:** [Add your Vercel URL here]
+**Live Demo:**  https://pastebin-lite-ruby-pi.vercel.app/
 
 ## Tech Stack
 
