@@ -21,7 +21,9 @@ async function fetchPaste(id: string): Promise<PasteData | null> {
   }
 
 
-  const baseURL = process.env.NEXT_PUBLIC_BASE_URL || 'http://localhost:3000';
+  const host = headersList.get("host");
+  const protocol = host?.includes("localhost") ? "http" : "https";
+  const baseURL = process.env.NEXT_PUBLIC_BASE_URL || `${protocol}://${host}`;
 
   try {
     const res = await fetch(`${baseURL}/api/pastes/${id}`, {
