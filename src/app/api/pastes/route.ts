@@ -65,9 +65,9 @@ export async function POST(request: Request) {
       maxViews: max_views ?? null,
     });
 
-    const baseUrl =
-      process.env.NEXT_PUBLIC_BASE_URL ||
-      `https://${request.headers.get("host")}`;
+    const host = request.headers.get("host");
+    const protocol = host?.includes("localhost") ? "http" : "https";
+    const baseUrl = `${protocol}://${host}`;
 
     return NextResponse.json(
       {
