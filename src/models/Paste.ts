@@ -1,6 +1,17 @@
-import mongoose, { Schema } from "mongoose";
+import mongoose, { Schema, Document, Model } from "mongoose";
 
-const PasteSchema = new Schema(
+export interface IPaste {
+  content: string;
+  expiresAt: Date | null;
+  maxViews: number | null;
+  views: number;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export interface IPasteDocument extends IPaste, Document { }
+
+const PasteSchema = new Schema<IPasteDocument>(
   {
     content: {
       type: String,
@@ -25,9 +36,8 @@ const PasteSchema = new Schema(
   { timestamps: true }
 );
 
-
 PasteSchema.index({ expiresAt: 1 });
 PasteSchema.index({ views: 1, maxViews: 1 });
 
-export default mongoose.models.Paste ||
-  mongoose.model("Paste", PasteSchema);
+export default (mongoose.models.Paste as Model<IPasteDocument>) ||
+  mongoose.model<IPasteDocument>("Paste", PasteSchema);
